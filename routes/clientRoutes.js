@@ -1,12 +1,21 @@
 const express = require("express");
 const router = express.Router();
 const clientController = require("../controllers/clientController");
+const authorize = require("../middleware/authorize");
 
-// Routes CRUD pour les clients
-router.get("/", clientController.getAllClients);
-router.get("/:id", clientController.getClientById);
-router.post("/", clientController.createClient);
-router.put("/:id", clientController.updateClient);
-router.delete("/:id", clientController.deleteClient);
+// routes
+router.post("/", authorize("clients", "create"), clientController.createClient);
+router.get("/", authorize("clients", "read"), clientController.getClients);
+router.get("/:id", authorize("clients", "read"), clientController.getClient);
+router.put(
+  "/:id",
+  authorize("clients", "update"),
+  clientController.updateClient,
+);
+router.delete(
+  "/:id",
+  authorize("clients", "delete"),
+  clientController.deleteClient,
+);
 
 module.exports = router;
